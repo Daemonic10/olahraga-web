@@ -30,10 +30,22 @@ class MatchManagementController extends Controller
             'region_b_id' => ['required', 'exists:regions,id'],
             'stage' => ['required', Rule::in(['group', 'quarterfinal', 'semifinal', 'final'])],
             'venue' => ['nullable', 'string', 'max:255'],
-            'scheduled_at' => ['nullable', 'date'],
+            'scheduled_date' => ['nullable', 'required_with:scheduled_time', 'date_format:Y-m-d'],
+            'scheduled_time' => ['nullable', 'required_with:scheduled_date', 'date_format:H:i'],
         ]);
 
-        MatchGame::create($data + ['status' => 'scheduled']);
+        $scheduledAt = null;
+
+        if ($request->filled('scheduled_date')) {
+            $scheduledAt = $data['scheduled_date'].' '.$data['scheduled_time'];
+        }
+
+        unset($data['scheduled_date'], $data['scheduled_time']);
+
+        MatchGame::create($data + [
+            'scheduled_at' => $scheduledAt,
+            'status' => 'scheduled',
+        ]);
 
         return back()->with('success', 'Jadwal pertandingan berhasil dibuat.');
     }
