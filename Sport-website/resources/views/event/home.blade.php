@@ -57,7 +57,7 @@
                     </a>
                 @empty
                     <div
-                        class="col-span-full rounded-sm border border-slate-200 bg-white px-6 py-4 text-sm text-slate-500">
+                        class="col-span-full rounded-2xl border border-slate-200 bg-white px-6 py-4 text-sm text-slate-500">
                         Belum ada cabang olahraga.
                     </div>
                 @endforelse

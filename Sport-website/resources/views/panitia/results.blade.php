@@ -25,9 +25,6 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <p class="font-semibold text-slate-900">{{ $sport->name }}</p>
-                            @if ($sport->description)
-                                <p class="text-xs text-slate-500">{{ $sport->description }}</p>
-                            @endif
                         </div>
                         <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium uppercase text-slate-700">
                             {{ $goldId ? 'Sudah Diisi' : 'Belum Diisi' }}

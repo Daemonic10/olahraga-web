@@ -52,22 +52,6 @@
                         @forelse ($standings as $row)
                             @php
                                 $medalLabels = ['gold' => 'Emas', 'silver' => 'Perak', 'bronze' => 'Perunggu'];
-                                $detailPayload = [
-                                    'name' => $row->name,
-                                    'rank' => $row->rank,
-                                    'gold' => $row->gold,
-                                    'silver' => $row->silver,
-                                    'bronze' => $row->bronze,
-                                    'total' => $row->total,
-                                    'items' => $row->matches
-                                        ->map(
-                                            fn($medal) => [
-                                                'sport' => $medal->matchGame?->sport?->name ?? 'Pertandingan',
-                                                'medal' => $medalLabels[$medal->medal_type] ?? $medal->medal_type,
-                                            ],
-                                        )
-                                        ->values(),
-                                ];
                             @endphp
                             <tr class="hover:bg-slate-50">
                                 <td
